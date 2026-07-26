@@ -1,0 +1,23 @@
+name: Project quality
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  static-validation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate Python syntax
+        run: python -m compileall scripts
+      - name: Validate JSON configuration
+        run: |
+          python -m json.tool config/source_manifest.json >/dev/null
+          python -m json.tool config/kpi_definitions.json >/dev/null
+      - name: Ensure source data and credentials are not tracked
+        run: |
+          test -z "$(git ls-files 'data/raw/*.csv' 'data/source/*.zip' 'service-account*.json')"

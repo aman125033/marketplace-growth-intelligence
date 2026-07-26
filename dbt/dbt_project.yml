@@ -1,0 +1,28 @@
+name: marketplace_growth_intelligence
+version: "1.0.0"
+config-version: 2
+
+profile: marketplace_growth_intelligence
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+vars:
+  raw_dataset: "{{ env_var('DBT_RAW_DATASET', 'marketplace_growth_raw') }}"
+  reliable_commerce_cutoff: "2018-08-31"
+
+models:
+  marketplace_growth_intelligence:
+    staging:
+      +materialized: view
+      +schema: marketplace_growth_staging
+    core:
+      +materialized: table
+      +schema: marketplace_growth_core
+    marts:
+      +materialized: table
+      +schema: marketplace_growth_marts

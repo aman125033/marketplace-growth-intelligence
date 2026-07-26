@@ -1,0 +1,62 @@
+version: 2
+
+models:
+  - name: stg_marketing_qualified_leads
+    description: One typed and standardized row per marketing-qualified lead.
+    columns:
+      - name: mql_id
+        tests: [not_null, unique]
+
+  - name: stg_closed_deals
+    description: One typed row per observed closed seller.
+    columns:
+      - name: mql_id
+        tests:
+          - not_null
+          - unique
+          - relationships:
+              arguments:
+                to: ref('stg_marketing_qualified_leads')
+                field: mql_id
+      - name: seller_id
+        tests: [not_null, unique]
+
+  - name: stg_orders
+    columns:
+      - name: order_id
+        tests: [not_null, unique]
+
+  - name: stg_order_items
+    columns:
+      - name: order_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_orders')
+                field: order_id
+      - name: item_gmv
+        tests: [not_null]
+
+  - name: stg_sellers
+    columns:
+      - name: seller_id
+        tests: [not_null, unique]
+
+  - name: int_seller_outcomes
+    description: One row per closed seller with governed post-win activation outcomes.
+    columns:
+      - name: seller_id
+        tests: [not_null, unique]
+
+  - name: mart_growth_funnel
+    description: One row per MQL spanning acquisition through observed seller value.
+    columns:
+      - name: mql_id
+        tests: [not_null, unique]
+
+  - name: mart_executive_kpis
+    description: Single-row leadership scorecard reconciled to the project audit.
+
+  - name: mart_data_quality_exceptions
+    description: Visible business-rule exceptions; records are not silently removed.

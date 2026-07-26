@@ -1,0 +1,18 @@
+version: 2
+
+sources:
+  - name: olist_raw
+    database: "{{ env_var('GOOGLE_CLOUD_PROJECT', 'marketplace-growth-aman-2026') }}"
+    schema: "{{ var('raw_dataset') }}"
+    tables:
+      - name: marketing_qualified_leads
+      - name: closed_deals
+      - name: customers
+      - name: geolocation
+      - name: order_items
+      - name: order_payments
+      - name: order_reviews
+      - name: orders
+      - name: products
+      - name: sellers
+      - name: product_category_translation

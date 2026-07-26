@@ -1,0 +1,24 @@
+{
+  "reliable_commerce_cutoff": "2018-08-31",
+  "eligible_activation_statuses": ["approved", "invoiced", "processing", "shipped", "delivered"],
+  "kpis": {
+    "observed_conversion_rate": {
+      "numerator": "Distinct MQLs with a closed-deal record",
+      "denominator": "Distinct marketing-qualified leads",
+      "limitation": "Unmatched MQLs are not definitive losses"
+    },
+    "observed_activation_rate": {
+      "numerator": "Mature closed sellers with an eligible order on or after won_date and within the horizon",
+      "denominator": "Closed sellers whose complete horizon ends on or before the reliable commerce cutoff",
+      "horizons_days": [30, 60, 90]
+    },
+    "item_gmv": {
+      "formula": "SUM(order_items.price)",
+      "limitation": "Marketplace merchandise value; not Olist revenue, margin, or profit"
+    },
+    "time_to_close_days": {
+      "formula": "won_date - first_contact_date",
+      "exception_policy": "Negative intervals are retained and flagged"
+    }
+  }
+}

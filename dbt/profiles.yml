@@ -1,0 +1,11 @@
+marketplace_growth_intelligence:
+  target: dev
+  outputs:
+    dev:
+      type: bigquery
+      method: oauth
+      project: "{{ env_var('GOOGLE_CLOUD_PROJECT', 'marketplace-growth-aman-2026') }}"
+      dataset: marketplace_growth_work
+      location: "{{ env_var('BIGQUERY_LOCATION', 'US') }}"
+      threads: 4
+      priority: interactive

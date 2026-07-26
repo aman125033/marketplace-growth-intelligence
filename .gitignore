@@ -1,0 +1,32 @@
+# Source data and generated outputs
+data/source/*
+data/raw/*
+!data/source/.gitkeep
+!data/raw/.gitkeep
+artifacts/
+target/
+logs/
+
+# Credentials and local configuration
+.env
+*.json
+!config/source_manifest.json
+!config/kpi_definitions.json
+service-account*.json
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# dbt
+dbt/dbt_packages/
+dbt/target/
+dbt/logs/
+dbt/.user.yml
+
+# Editors and operating systems
+.DS_Store
+.idea/
+.vscode/
