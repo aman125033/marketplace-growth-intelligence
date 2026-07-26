@@ -3,7 +3,7 @@ version: 2
 sources:
   - name: olist_raw
     database: "{{ env_var('GOOGLE_CLOUD_PROJECT', 'marketplace-growth-aman-2026') }}"
-    schema: "{{ var('raw_dataset') }}"
+    schema: "{{ env_var('DBT_RAW_DATASET', 'marketplace_growth_raw') }}"
     tables:
       - name: marketing_qualified_leads
       - name: closed_deals
